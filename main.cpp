@@ -21,24 +21,27 @@ int main()
 
 
 
-    std::unique_ptr<student> up{std::make_uniqe<studentUniversity>{"park", 1234569, 80, "korean"}};
+    std::unique_ptr<student> up{std::make_uniqe<studentUniversity> {"park", 1234569, 80, "korean"}};
     up->print();
 
 
     std::vector<student> v1;
-    v1.pushback(su);
-    v1.pushback(s);
+    v1.push_back(su);
+    v1.push_back(s);
     for(const auto& vi: v1) vi.print();
 
     std::vector<student*> v2;
-    v2.pushback(su);
-    v2.pushback(s);
-    for(const auto& v: v2) v.print();
+    v2.push_back(suPtr);
+    v2.push_back(sPtr);
+    v2.push_back(dsPtr);
+    for(const auto& vi: v2) vi->print();
 
-    std::vector<std:unique_ptr<student>> v3;
-    ;
+    std::vector<std::unique_ptr<student>> v3;
+    v3.push_back(std::make_unique<student> {"park", 1234569, 70});
+    v3.push_back(std::move(up));
+    for(const auto& vi: v3) vi->print();
 
-
+    
      delete dsPtr;
      return 0;
 }
